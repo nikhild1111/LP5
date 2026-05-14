@@ -1,0 +1,144 @@
+1. Chat.java
+import java.rmi.*;
+import java.util.List;
+
+public interface Chat extends Remote {
+
+    void sendMessage(String msg) throws RemoteException;
+
+    List<String> getMessages() throws RemoteException;
+
+}
+
+
+
+2. ChatImpl.java
+import java.rmi.*;
+import java.rmi.server.*;
+import java.util.*;
+
+public class ChatImpl extends UnicastRemoteObject implements Chat {
+
+    List<String> messages;
+
+    ChatImpl() throws RemoteException {
+
+        messages = new ArrayList<>();
+
+    }
+
+    public synchronized void sendMessage(String msg)
+            throws RemoteException {
+
+        messages.add(msg);
+
+    }
+
+    public synchronized List<String> getMessages()
+            throws RemoteException {
+
+        return messages;
+
+    }
+}
+
+
+
+
+3. Server.java
+import java.rmi.registry.*;
+
+public class Server {
+
+    public static void main(String args[]) {
+
+        try {
+
+            ChatImpl obj = new ChatImpl();
+
+            Registry registry =
+                    LocateRegistry.createRegistry(1099);
+
+            registry.rebind("ChatService", obj);
+
+            System.out.println("RMI Server Started...");
+
+        } catch (Exception e) {
+
+            System.out.println(e);
+
+        }
+    }
+}
+
+
+4. Client.java
+import java.rmi.registry.*;
+import java.util.*;
+
+public class Client {
+
+    public static void main(String args[]) {
+
+        try {
+
+            Registry registry =
+                    LocateRegistry.getRegistry("localhost", 1099);
+
+            Chat chat =
+                    (Chat) registry.lookup("ChatService");
+
+            Scanner sc = new Scanner(System.in);
+
+            // Thread for receiving messages
+            Thread receive = new Thread(() -> {
+
+                try {
+
+                    int oldSize = 0;
+
+                    while (true) {
+
+                        List<String> msgs = chat.getMessages();
+
+                        if (msgs.size() > oldSize) {
+
+                            for (int i = oldSize;
+                                 i < msgs.size(); i++) {
+
+                                System.out.println(msgs.get(i));
+
+                            }
+
+                            oldSize = msgs.size();
+
+                        }
+
+                    }
+
+                } catch (Exception e) {
+
+                    System.out.println(e);
+
+                }
+
+            });
+
+            receive.start();
+
+            // Send messages
+            while (true) {
+
+                String msg = sc.nextLine();
+
+                chat.sendMessage(msg);
+
+            }
+
+        } catch (Exception e) {
+
+            System.out.println(e);
+
+        }
+    }
+}

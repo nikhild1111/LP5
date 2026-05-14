@@ -1,0 +1,424 @@
+How to Run RMI Program
+Step 1 Compile
+javac *.java
+Step 2 Start rmiregistry
+rmiregistry
+Step 3 Run Server
+java Server
+Step 4 Run Client
+
+Open another terminal:
+
+java Client
+Difference Between Socket and RMI
+Socket Based	RMI Based
+Low level communication	High level communication
+Uses streams	Uses remote methods
+Faster	Easier
+No rmiregistry	Uses rmiregistry
+Manual data handling	Object based communication
+Uses Socket class	Uses Remote objects
+
+
+How to Run Socket Program
+Compile
+javac Server.java
+javac Client.java
+Run Server
+java Server
+Run Client
+
+Open another terminal:
+
+java Client
+Sample Output
+Client
+Hello
+How are you?
+Server
+Hi
+I am fine
+
+
+
+
+
+
+
+Simple Difference Between SOAP and REST
+SOAP	REST
+Protocol	Architecture Style
+Uses XML only	Uses JSON/XML
+Heavy	Lightweight
+Slower	Faster
+More secure	Less secure
+Complex	Easy
+Used in Banking	Used in Web APIs
+
+
+
+
+
+
+What is Web Service?
+
+A Web Service is:
+
+A software component that allows two applications
+to communicate over a network.
+
+It helps:
+
+Send data
+Receive data
+Call remote methods
+
+using:
+
+HTTP protocol
+Simple Example
+
+Imagine:
+
+Mobile App → Requests Weather Data
+
+Weather server sends:
+
+Temperature, humidity, etc.
+
+This communication happens using:
+
+Web Service
+Real Life Examples
+Application	Web Service Use
+Google Maps	Location API
+Payment Gateway	Online payment
+Weather App	Weather data
+WhatsApp Web	Message transfer
+Architecture
+Client ---> Web Service ---> Server
+Types of Web Services
+
+Mainly two types:
+
+Type	Full Form
+SOAP	Simple Object Access Protocol
+REST	Representational State Transfer
+1. SOAP Web Service
+
+SOAP is:
+
+Protocol based web service
+
+Uses:
+
+XML format only
+SOAP Working
+Client sends XML request
+↓
+Server processes request
+↓
+Server sends XML response
+Example SOAP Message
+<soap>
+   <name>Nikhil</name>
+</soap>
+Features of SOAP
+Feature	Description
+XML Based	Uses XML only
+Secure	High security
+Standard Protocol	Strict rules
+Platform Independent	Works everywhere
+Advantages of SOAP
+
+✅ More secure
+✅ Standardized
+✅ Reliable
+✅ Used in banking systems
+
+Disadvantages of SOAP
+
+❌ Complex
+❌ Slower
+❌ Large XML data
+
+2. REST Web Service
+
+REST is:
+
+Architecture style for web services
+
+Uses:
+
+HTTP methods
+
+like:
+
+GET
+POST
+PUT
+DELETE
+REST Working
+Client sends HTTP request
+↓
+Server processes
+↓
+Returns JSON/XML response
+Example REST Response
+{
+   "name":"Nikhil"
+}
+Features of REST
+Feature	Description
+Lightweight	Fast
+Uses JSON	Small data
+Easy to develop	Simple
+Stateless	No session storage
+Advantages of REST
+
+✅ Faster
+✅ Simple
+✅ Lightweight
+✅ Mostly used in modern apps
+
+Disadvantages of REST
+
+❌ Less secure than SOAP
+❌ No strict standards
+
+
+
+
+
+
+
+
+Leader Election Algorithm — Simple Explanation
+What is Distributed System?
+
+A Distributed System means:
+
+Multiple computers/processes work together
+through a network.
+
+Example:
+
+Banking systems
+Cloud systems
+Online games
+What is Coordinator (Leader)?
+
+In distributed systems:
+
+One process controls or coordinates others.
+
+This process is called:
+
+Leader
+Coordinator
+Example
+
+Imagine classroom:
+
+Role	Distributed System
+Class Monitor	Coordinator
+Students	Processes
+
+Monitor manages:
+
+Communication
+Tasks
+Coordination
+Problem
+
+What if coordinator fails?
+
+Example:
+
+Leader system crashes
+
+Then:
+
+New leader must be selected.
+
+This is called:
+
+Leader Election
+Election Algorithm
+
+Election Algorithm is:
+
+Method used to select new coordinator.
+Assumptions
+1. Every Process Has Unique ID
+
+Example:
+
+P1 = 1
+P2 = 2
+P3 = 3
+P4 = 4
+2. Processes Know Each Other
+
+Each process knows:
+
+Other process IDs
+Types of Election Algorithms
+Algorithm	Description
+Bully Algorithm	Highest ID wins
+Ring Algorithm	Processes arranged in ring
+1. Bully Algorithm
+Simple Idea
+Highest process ID becomes coordinator.
+Working
+
+Suppose:
+
+P1 P2 P3 P4 P5
+
+Coordinator:
+
+P5
+If P5 Fails
+
+Then:
+
+Lower process starts election
+Messages sent to higher IDs
+Highest active process becomes leader
+Why Called Bully?
+
+Because:
+
+Highest ID process dominates others.
+Example
+
+Processes:
+
+1 2 3 4 5
+
+If:
+
+5 crashes
+
+Then:
+
+4 becomes coordinator
+Advantages
+
+✅ Simple
+✅ Fast
+
+Disadvantages
+
+❌ Many messages
+❌ High network traffic
+
+2. Ring Algorithm (Token Ring)
+Simple Idea
+
+Processes are connected in:
+
+Circular ring structure
+Structure
+P1 → P2 → P3 → P4 → P5
+↑                    ↓
+----------------------
+Election Process
+
+If coordinator fails:
+
+One process starts election
+Election message moves around ring
+Every process adds its ID
+Highest ID becomes leader
+Example
+
+Processes:
+
+1 2 3 4 5
+
+Coordinator:
+
+5
+
+If:
+
+5 fails
+
+Election message travels:
+
+1 → 2 → 3 → 4
+
+Highest active ID:
+
+4
+
+So:
+
+4 becomes new coordinator
+What is Token Ring?
+
+Token Ring means:
+
+Special token/message passes in circular order.
+
+Only token holder can communicate.
+
+Advantages
+
+✅ Less network traffic
+✅ Organized communication
+
+Disadvantages
+
+❌ Slower than bully
+❌ Ring failure affects system
+
+Difference Between Bully and Ring Algorithm
+Bully Algorithm	Ring Algorithm
+Highest ID wins directly	Election message circulates
+Faster	Slower
+More messages	Fewer messages
+No ring structure	Circular ring structure
+Very Simple Understanding
+Bully Algorithm
+Biggest process becomes boss.
+Ring Algorithm
+Processes pass election message in circle.
+Viva Questions and Answers
+Q1. What is Leader Election?
+
+Process of selecting new coordinator in distributed system.
+
+Q2. Why Leader Election Needed?
+
+When current coordinator fails.
+
+Q3. What is Coordinator?
+
+Process that controls and coordinates others.
+
+Q4. What is Bully Algorithm?
+
+Election algorithm where highest process ID becomes leader.
+
+Q5. Why called Bully Algorithm?
+
+Because highest ID process dominates others.
+
+Q6. What is Ring Algorithm?
+
+Processes arranged in circular ring for election.
+
+Q7. Which process becomes leader in Ring Algorithm?
+
+Highest active process ID.
+
+Q8. Which is faster?
+Bully Algorithm
+Q9. Which uses circular structure?
+Ring Algorithm
+Simple Conclusion
+
+Leader Election Algorithms are used in distributed systems to select a new coordinator when the current leader fails. Bully Algorithm selects the highest process ID directly, while Ring Algorithm passes election messages in a circular ring structure until the highest active process becomes coordinator.

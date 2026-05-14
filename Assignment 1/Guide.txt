@@ -1,0 +1,40 @@
+How to Run RMI Program
+Step 1 Compile
+javac *.java
+Step 2 Start rmiregistry
+rmiregistry
+Step 3 Run Server
+java Server
+Step 4 Run Client
+
+Open another terminal:
+
+java Client
+Difference Between Socket and RMI
+Socket Based	RMI Based
+Low level communication	High level communication
+Uses streams	Uses remote methods
+Faster	Easier
+No rmiregistry	Uses rmiregistry
+Manual data handling	Object based communication
+Uses Socket class	Uses Remote objects
+
+
+How to Run Socket Program
+Compile
+javac Server.java
+javac Client.java
+Run Server
+java Server
+Run Client
+
+Open another terminal:
+
+java Client
+Sample Output
+Client
+Hello
+How are you?
+Server
+Hi
+I am fine
